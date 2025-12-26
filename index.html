@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background-color: var(--tg-theme-bg-color); color: var(--tg-theme-text-color); padding: 20px; }
+        .session { background: var(--tg-theme-secondary-bg-color); padding: 15px; border-radius: 10px; margin-bottom: 10px; }
+        label { display: block; margin-bottom: 5px; font-size: 14px; }
+        input { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        button { width: 100%; padding: 12px; background: #248bcf; color: white; border: none; border-radius: 8px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h3>Редактировать смены</h3>
+    <div id="container">
+        <div class="session">
+            <label>Смена 1 (Начало — Конец)</label>
+            <input type="time" id="s1_start">
+            <input type="time" id="s1_end">
+        </div>
+        <div class="session">
+            <label>Смена 2 (Начало — Конец)</label>
+            <input type="time" id="s2_start">
+            <input type="time" id="s2_end">
+        </div>
+    </div>
+    <button onclick="sendData()">Сохранить график</button>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Развернуть на весь экран
+
+        function sendData() {
+            let data = {
+                sessions: [
+                    { start: document.getElementById('s1_start').value, end: document.getElementById('s1_end').value },
+                    { start: document.getElementById('s2_start').value, end: document.getElementById('s2_end').value }
+                ]
+            };
+            // Отправляем данные боту и закрываем окно
+            tg.sendData(JSON.stringify(data));
+            tg.close();
+        }
+    </script>
+</body>
+</html>
